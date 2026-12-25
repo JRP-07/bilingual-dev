@@ -1,0 +1,10 @@
+{
+  "name": "bilingual-dev",
+  "version": "0.1.0",
+  "description": "English and Spanish done right in a codebase: commits and PRs in the repo's language, bilingual docs kept in sync, and checked i18n translations.",
+  "author": { "name": "José Rafael", "url": "https://github.com/JRP-07" },
+  "homepage": "https://github.com/JRP-07/bilingual-dev",
+  "repository": "https://github.com/JRP-07/bilingual-dev",
+  "license": "MIT",
+  "keywords": ["spanish", "i18n", "translation", "documentation", "commits", "agent-skills", "skill"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "bilingual-dev",
+  "owner": { "name": "José Rafael", "url": "https://github.com/JRP-07" },
+  "plugins": [
+    {
+      "name": "bilingual-dev",
+      "source": "./",
+      "description": "English and Spanish done right: commits, bilingual docs and i18n."
+    }
+  ]
+}
