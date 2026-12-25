@@ -39,6 +39,20 @@ cd bilingual-dev
 
 Use `./install.sh all` for every tool. Run it again after `git pull` to update.
 
+## Usage
+
+**Requirements:** `git` and Python 3 (plus PyYAML for YAML locale files: `pip install pyyaml`).
+
+Open your AI tool in your project and ask in your own words. For example:
+
+- *"Write the commit message for what I have staged"*: it checks the language of your recent commits and follows it.
+- *"Add a Spanish version of the README"* or *"I changed the README, update the Spanish one"*: it creates `README.es.md` with the language links, or carries over only what changed.
+- *"Translate the new strings in locales/en.json to Spanish"*: it fills `es.json` without touching keys or placeholders and runs the checker.
+
+The skill starts on its own when the request matches. To call it explicitly: `/bilingual-dev` in Claude Code (`/bilingual-dev:bilingual-dev` if you installed the plugin), or mention "bilingual-dev" in Cursor, Copilot, Codex or Gemini CLI. It never commits or pushes unless you ask.
+
+**Uninstall:** `/plugin uninstall bilingual-dev@bilingual-dev` in Claude Code, or delete the `bilingual-dev` folder from the tool's skills folder in the table above.
+
 ## The checkers on their own
 
 Both need only Python 3 (and PyYAML for YAML files).

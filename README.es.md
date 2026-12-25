@@ -39,6 +39,20 @@ cd bilingual-dev
 
 Usa `./install.sh all` para todas. Para actualizar, haz `git pull` y vuelve a ejecutarlo.
 
+## Uso
+
+**Requisitos:** `git` y Python 3 (y PyYAML para archivos de idiomas en YAML: `pip install pyyaml`).
+
+Abre tu herramienta de IA en tu proyecto y pídelo con tus palabras. Por ejemplo:
+
+- *"Escribe el mensaje de commit de lo que tengo en stage"*: revisa el idioma de tus últimos commits y lo sigue.
+- *"Agrega una versión en español del README"* o *"Cambié el README, actualiza el de español"*: crea `README.es.md` con los enlaces de idioma, o lleva solo lo que cambió.
+- *"Traduce al español los textos nuevos de locales/en.json"*: completa `es.json` sin tocar claves ni variables y ejecuta el verificador.
+
+La skill se activa sola cuando la petición encaja. Para llamarla a propósito: `/bilingual-dev` en Claude Code (`/bilingual-dev:bilingual-dev` si la instalaste como plugin), o menciona "bilingual-dev" en Cursor, Copilot, Codex o Gemini CLI. Nunca hace commit ni push si no se lo pides.
+
+**Desinstalar:** `/plugin uninstall bilingual-dev@bilingual-dev` en Claude Code, o borra la carpeta `bilingual-dev` de la carpeta de skills de tu herramienta (ver la tabla de arriba).
+
 ## Los verificadores por separado
 
 Solo necesitan Python 3 (y PyYAML para archivos YAML).
