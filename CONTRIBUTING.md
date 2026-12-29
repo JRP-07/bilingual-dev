@@ -2,6 +2,8 @@
 
 Issues and pull requests are welcome in English or Spanish.
 
+**Contributions in other languages are also welcome, although they may take longer to be reviewed.**
+
 ## Good places to start
 
 - **Glossary.** Add or correct terms in `skills/bilingual-dev/references/glossary.md`. Say in the pull request which countries you checked the term with.
