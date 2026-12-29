@@ -112,6 +112,18 @@ def load(path):
     sys.exit(f"{path}: unsupported format (use .json, .arb, .yaml, .yml or .po)")
 
 
+def load_allowlist(path):
+    if path is None:
+        return {}
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or any(
+        not isinstance(reason, str) or not reason.strip()
+        for reason in data.values()
+    ):
+        sys.exit(f"{path}: allowlist must map message keys to non-empty reasons")
+    return data
+
+
 def looks_translatable(text):
     return len(re.sub(r"[\W\d_]", "", PLACEHOLDER.sub("", text))) > 3
 
@@ -126,11 +138,15 @@ def report(title, items, limit=50):
         print(f"  … and {len(items) - limit} more")
 
 
-def check_pairs(pairs):
+def check_pairs(pairs, allowlist=None):
+    allowlist = allowlist or {}
     errors = 0
     missing = [k for k, (s, t) in pairs.items() if t is None]
     empty = [k for k, (s, t) in pairs.items() if t is not None and t.strip() == "" and s.strip() != ""]
-    same = [k for k, (s, t) in pairs.items() if t and t == s and looks_translatable(s)]
+    same = [
+        k for k, (s, t) in pairs.items()
+        if k not in allowlist and t and t == s and looks_translatable(s)
+    ]
     mismatch = []
     for k, (s, t) in pairs.items():
         if t is None or t.strip() == "":
@@ -154,16 +170,28 @@ def check_pairs(pairs):
 
 
 def main(argv):
+    allowlist_path = None
+    if "--allowlist" in argv:
+        index = argv.index("--allowlist")
+        if index + 1 >= len(argv):
+            print("--allowlist needs a file path", file=sys.stderr)
+            return 2
+        allowlist_path = argv[index + 1]
+        argv = argv[:index] + argv[index + 2:]
+        if "--allowlist" in argv:
+            print("--allowlist can only be used once", file=sys.stderr)
+            return 2
     if len(argv) < 1 or argv[0] in ("-h", "--help"):
-        print("Usage: i18n_check.py SOURCE TARGET [TARGET…]\n       i18n_check.py FILE.po [FILE.po…]")
+        print("Usage: i18n_check.py [--allowlist FILE] SOURCE TARGET [TARGET…]\n       i18n_check.py [--allowlist FILE] FILE.po [FILE.po…]")
         return 0 if argv else 2
+    allowlist = load_allowlist(allowlist_path)
     total_errors = 0
     if all(a.lower().endswith(".po") for a in argv):
         for path in argv:
             print(f"== {path} (msgid vs msgstr)")
             entries = load_po(path)
             pairs = {k: (src, val) for k, (src, val) in entries.items()}
-            errors, warnings = check_pairs(pairs)
+            errors, warnings = check_pairs(pairs, allowlist)
             print(f"\n{len(pairs)} strings, {errors} errors, {warnings} warnings")
             total_errors += errors
         return 1 if total_errors else 0
@@ -175,7 +203,7 @@ def main(argv):
         print(f"== {argv[0]} -> {path}")
         target = load(path)
         pairs = {k: (v, target.get(k)) for k, v in source.items()}
-        errors, warnings = check_pairs(pairs)
+        errors, warnings = check_pairs(pairs, allowlist)
         extra = sorted(set(target) - set(source))
         report("Keys not in source (stale)", extra)
         print(f"\n{len(source)} source keys, {errors} errors, {warnings + len(extra)} warnings")

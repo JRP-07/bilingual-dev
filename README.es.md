@@ -73,8 +73,17 @@ python3 skills/bilingual-dev/scripts/docs_sync.py ruta/al/repo
 **Traducciones completas**: compara archivos de idiomas e indica claves que faltan, vacías, obsoletas o sin traducir, y variables que no coinciden.
 
 ```bash
-python3 skills/bilingual-dev/scripts/i18n_check.py locales/en.json locales/es.json
+python3 skills/bilingual-dev/scripts/i18n_check.py --allowlist locales/i18n_allowlist.json locales/en.json locales/es.json
 python3 skills/bilingual-dev/scripts/i18n_check.py locale/es/LC_MESSAGES/messages.po
+```
+
+La lista JSON es opcional y asigna una razón breve a cada clave revisada. Suprime avisos de valores idénticos solo para las claves incluidas; las nuevas claves siguen apareciendo. Los errores de variables siempre permanecen activos, incluso para claves incluidas en la lista.
+
+```json
+{
+  "app.name": "Brand name, kept in English",
+  "errors.not_found": "Reviewed: English is the intended UI text here"
+}
 ```
 
 ```

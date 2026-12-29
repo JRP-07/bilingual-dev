@@ -73,8 +73,17 @@ python3 skills/bilingual-dev/scripts/docs_sync.py path/to/repo
 **Translations complete**: compares locale files and reports missing, empty, stale and untranslated keys and placeholder mismatches.
 
 ```bash
-python3 skills/bilingual-dev/scripts/i18n_check.py locales/en.json locales/es.json
+python3 skills/bilingual-dev/scripts/i18n_check.py --allowlist locales/i18n_allowlist.json locales/en.json locales/es.json
 python3 skills/bilingual-dev/scripts/i18n_check.py locale/es/LC_MESSAGES/messages.po
+```
+
+The optional JSON allowlist maps message keys to short review reasons. It suppresses identical-value warnings only for listed keys; unlisted identical strings still surface. Placeholder mismatches always remain errors, including for allowlisted keys.
+
+```json
+{
+  "app.name": "Brand name, kept in English",
+  "errors.not_found": "Reviewed: English is the intended UI text here"
+}
 ```
 
 ```

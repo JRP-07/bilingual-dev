@@ -70,10 +70,12 @@ It finds language pairs and reports, per pair, the last commit that touched each
 **Check before and after translating** with the bundled script:
 
 ```bash
-python3 <skill-dir>/scripts/i18n_check.py <source-file> <target-file> [more targets…]
+python3 <skill-dir>/scripts/i18n_check.py [--allowlist FILE] <source-file> <target-file> [more targets…]
 ```
 
 It supports JSON, ARB, YAML (if PyYAML is installed) and `.po`, and reports keys missing in the target, keys that no longer exist in the source, values left empty or identical to the source, and placeholder mismatches (`{name}`, `{{count}}`, `%{name}`, `%s`, `%d`, `%1$s`, `%(name)s`, `{0}`, ICU `{count, plural, …}`). Exit code 1 means something to fix.
+
+An optional JSON allowlist maps reviewed message keys to short reasons. It suppresses identical-value warnings for listed keys only. Unlisted identical strings still warn, and placeholder mismatches always remain errors, including for allowlisted keys.
 
 **Translating strings.**
 
