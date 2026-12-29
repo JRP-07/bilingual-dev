@@ -13,7 +13,7 @@ Talk to the user in the language they write in. The language of what you write i
 
 | Artifact | How to decide |
 |---|---|
-| Commit messages | Follow the repository: look at the last 20 subjects (`git log -20 --format=%s`). If most are in one language, use it. A new or empty repo: English for public or open source projects, otherwise ask once. |
+| Commit messages | Look at the last 20 subjects (`git log -20 --format=%s`). Count each of the newest 3 subjects twice and each older subject once. If the top language scores differ by 2 or less, ask the user which language to use. Also ask if any of the newest 5 clearly uses another language than the top-scoring one. For a new or empty repo, use English for public or open source projects; otherwise ask once. |
 | Pull request descriptions | Same language as the commits, unless the repository's PR template or recent PRs (`gh pr list --state all --limit 10`) use another. |
 | Code identifiers and code comments | Keep what the codebase uses. Do not translate existing identifiers. |
 | Documentation | English as the main version for public projects (reach), plus a Spanish version when the user wants it; the user may choose Spanish as main. Keep both in sync (below). |
